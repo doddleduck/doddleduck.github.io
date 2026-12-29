@@ -16,7 +16,7 @@ export default {
 		const url = new URL(request.url);
 		const clientId = env.GITHUB_CLIENT_ID;
 		const clientSecret = env.GITHUB_CLIENT_SECRET;
-		const allowedOrigin = env.ALLOWED_ORIGIN || "https://prabeershakya.github.io";
+		const allowedOrigin = env.ALLOWED_ORIGIN || "https://doddleduck.github.io";
 
 		if (!clientId || !clientSecret) {
 			return new Response(

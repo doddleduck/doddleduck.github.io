@@ -9,7 +9,7 @@
 
 backend:
   name: github
-  repo: prabeershakya/prabeershakya.github.io
+  repo: doddleduck/doddleduck.github.io
   branch: main
   base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
   auth_endpoint: /auth
@@ -19,8 +19,8 @@ backend:
 media_folder: public/uploads
 public_folder: /uploads
 
-site_url: https://prabeershakya.github.io
-display_url: https://prabeershakya.github.io
+site_url: https://doddleduck.github.io
+display_url: https://doddleduck.github.io
 
 collections:
   - name: writeups

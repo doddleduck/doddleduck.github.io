@@ -8,10 +8,12 @@ This Repo contains files of my portfolio site. Some bad vibe coded stuff :(
 CTFtime data during `npm run build`, falling back to the committed snapshots if
 a fetch fails.
 
-To enable it, in the repo's **Settings → Pages**, set **Build and deployment →
-Source** to **GitHub Actions**.
+To serve from the domain root at `https://doddleduck.github.io`, rename the
+GitHub repo to `doddleduck.github.io`, then in **Settings → Pages** set
+**Build and deployment → Source** to **GitHub Actions**.
 
-`astro.config.mjs` defaults `site` to `https://prabeershakya.github.io`, so the
-Pages site must serve from the domain root (a `prabeershakya.github.io` repo or
-a custom domain). For a project subpath, set the `SITE_URL` repository variable
-and Astro's `base` accordingly.
+`astro.config.mjs` defaults `site` to `https://doddleduck.github.io`; the
+workflow's optional `SITE_URL` repository variable can override it (e.g. for a
+custom domain). If you keep the repo named `Portfolio` instead, set `base:
+'/Portfolio'` in `astro.config.mjs` and `SITE_URL` to
+`https://doddleduck.github.io/Portfolio/`.

@@ -8,7 +8,7 @@ the OAuth token exchange needs a client secret that cannot live in browser JS.
 1. Create a GitHub OAuth App:
    - Settings → Developer settings → OAuth Apps → New OAuth App
    - Application name: anything (e.g. "Pixel theme CMS")
-   - Homepage URL: `https://prabeershakya.github.io`
+   - Homepage URL: `https://doddleduck.github.io`
    - Authorization callback URL: `https://<worker-name>.<subdomain>.workers.dev/callback`
    - Save the **Client ID** and generate a **Client secret**.
 
@@ -37,11 +37,11 @@ the OAuth token exchange needs a client secret that cannot live in browser JS.
      base_url: https://pixel-theme-cms-oauth.<you>.workers.dev
    ```
 
-6. Commit and push. Visit `https://prabeershakya.github.io/admin` and log in with GitHub.
+6. Commit and push. Visit `https://doddleduck.github.io/admin` and log in with GitHub.
 
 ## Notes
 
-- Only users with **write access** to `prabeershakya/prabeershakya.github.io` can authenticate.
+- Only users with **write access** to `doddleduck/doddleduck.github.io` can authenticate.
 - By default Sveltia commits straight to `main`, which triggers the deploy workflow.
 - To require review, add `publish_mode: editorial_workflow` under `backend:` in `config.yml`.
 - The worker is free on Cloudflare's free tier (100k requests/day).
