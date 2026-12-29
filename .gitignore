@@ -4,3 +4,5 @@ AGENTS.md
 /build
 
 **/node_modules
+
+/dist/admin
