@@ -1,1 +1,6 @@
+# Ignoring the VibeCode
 AGENTS.md
+
+/build
+
+**/node_modules
