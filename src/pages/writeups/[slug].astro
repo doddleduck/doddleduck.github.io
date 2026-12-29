@@ -1,0 +1,183 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+	const entries = await getCollection("writeups", ({ data }) => !data.draft);
+	return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+	entry: CollectionEntry<"writeups">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, date, tags, severity } = entry.data;
+---
+
+<Base title={title} description={summary}>
+	<article class="section writeup-page">
+		<div class="container writeup">
+			<a class="back mono" href="/#writeups">
+				← back to writeups
+			</a>
+
+			<header class="writeup-head">
+				<p class="sec-label">writeup // {date}</p>
+				<h1 class="writeup-title">{title}</h1>
+				{summary && <p class="writeup-summary">{summary}</p>}
+				<div class="chip-row">
+					{tags.map((tag) => (
+						<span class="tag">{tag}</span>
+					))}
+					<span class="chip">{severity}</span>
+				</div>
+			</header>
+
+			<div class="prose">
+				<Content />
+			</div>
+		</div>
+	</article>
+</Base>
+
+<style>
+	.writeup {
+		max-width: 46rem;
+	}
+
+	.back {
+		display: inline-block;
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--text-muted);
+		text-decoration: none;
+		margin-bottom: 2rem;
+		transition: color var(--ease);
+	}
+
+	.back:hover {
+		color: var(--brand);
+	}
+
+	.writeup-head {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding-bottom: 1.6rem;
+		margin-bottom: 2rem;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+
+	.writeup-title {
+		font-size: clamp(1.8rem, 4vw, 2.6rem);
+	}
+
+	.writeup-summary {
+		font-size: 1rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		text-wrap: pretty;
+	}
+
+	.prose {
+		font-size: 0.96rem;
+		line-height: 1.75;
+		color: var(--text-secondary);
+	}
+
+	.prose :global(p) {
+		margin: 1rem 0;
+	}
+
+	.prose :global(h2),
+	.prose :global(h3),
+	.prose :global(h4) {
+		margin: 2rem 0 0.75rem;
+		color: var(--text);
+	}
+
+	.prose :global(h2) {
+		font-size: 1.45rem;
+	}
+
+	.prose :global(h3) {
+		font-size: 1.15rem;
+	}
+
+	.prose :global(a) {
+		color: var(--brand);
+	}
+
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin: 1rem 0;
+		padding-left: 1.4rem;
+	}
+
+	.prose :global(li) {
+		margin: 0.35rem 0;
+	}
+
+	.prose :global(li::marker) {
+		color: var(--brand);
+	}
+
+	.prose :global(code) {
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		background: var(--surface-2);
+		padding: 0.12em 0.35em;
+	}
+
+	.prose :global(pre) {
+		margin: 1.4rem 0;
+		padding: 1rem 1.1rem;
+		overflow-x: auto;
+		box-shadow: var(--elevation);
+		font-size: 0.82rem;
+		line-height: 1.6;
+	}
+
+	.prose :global(pre code) {
+		background: none;
+		padding: 0;
+		font-size: inherit;
+	}
+
+	.prose :global(blockquote) {
+		margin: 1.4rem 0;
+		padding: 0.2rem 0 0.2rem 1rem;
+		border-left: 3px solid var(--brand);
+		color: var(--text-muted);
+	}
+
+	.prose :global(img) {
+		max-width: 100%;
+		height: auto;
+		margin: 1.4rem 0;
+		box-shadow: var(--elevation);
+	}
+
+	.prose :global(hr) {
+		margin: 2rem 0;
+		border: 0;
+		border-top: 1px solid var(--border-subtle);
+	}
+
+	.prose :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 1.4rem 0;
+		font-size: 0.85rem;
+	}
+
+	.prose :global(th),
+	.prose :global(td) {
+		text-align: left;
+		padding: 0.5rem 0.65rem;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+</style>
